@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quick Notes: capture ideas in seconds.">
+    <title>Quick Notes</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%234f46e5'/><path d='M9 10h14M9 16h14M9 22h8' stroke='white' stroke-width='2.6' stroke-linecap='round'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="app-header">
+            <div class="logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
+            </div>
+            <div>
+                <h1>Quick Notes</h1>
+                <p class="subtitle">Capture a thought before it slips away.</p>
+            </div>
+        </header>
+
+        <form id="note-form" class="composer" novalidate>
+            <label for="note-input" class="visually-hidden">Note text</label>
+            <textarea id="note-input" name="text" rows="5" maxlength="{{ max_length }}"
+                      placeholder="What's on your mind?"></textarea>
+            <div class="composer-footer">
+                <div class="composer-meta">
+                    <span id="char-count">0 / {{ max_length }}</span>
+                    <span class="shortcut"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> to save</span>
+                </div>
+                <button type="submit" id="save-button" class="button" disabled>Save Note</button>
+            </div>
+        </form>
+
+        <section class="notes-section" aria-labelledby="notes-heading">
+            <div class="section-header">
+                <h2 id="notes-heading">Your notes</h2>
+                <span id="note-count" class="badge" hidden></span>
+            </div>
+
+            <p id="loading-state" class="status-text">Loading your notes…</p>
+
+            <div id="empty-state" class="state-card" hidden>
+                <div class="state-icon" aria-hidden="true">📝</div>
+                <h3>No notes yet</h3>
+                <p>Write your first note above. It will appear right here.</p>
+            </div>
+
+            <div id="error-state" class="state-card" hidden>
+                <div class="state-icon" aria-hidden="true">⚠️</div>
+                <h3>Could not load your notes</h3>
+                <p>Check that the Flask server is running, then try again.</p>
+                <button type="button" id="retry-button" class="button button-secondary">Try again</button>
+            </div>
+
+            <ul id="notes-list" class="notes-list"></ul>
+        </section>
+    </main>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <noscript><p class="status-text">Please enable JavaScript to use Quick Notes.</p></noscript>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
